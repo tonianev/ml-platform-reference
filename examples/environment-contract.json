@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "service": "pricing-forecast-batch",
+  "runtime": {
+    "python": "3.10",
+    "container_base": "python:3.10-slim",
+    "cpu": "4",
+    "memory_gb": 16,
+    "accelerator": null
+  },
+  "network": {
+    "egress": ["feature-store.internal", "registry.internal"],
+    "ingress": []
+  },
+  "storage": {
+    "artifacts_bucket": "ml-artifacts-prod",
+    "temporary_ttl_hours": 24
+  },
+  "observability": {
+    "metrics_namespace": "ml.pricing_forecast",
+    "log_retention_days": 30,
+    "alerts_required": ["job_failure", "runtime_regression", "data_freshness"]
+  }
+}

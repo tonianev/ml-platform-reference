@@ -1,0 +1,32 @@
+platform:
+  name: ml-platform-reference
+  environments:
+    - name: dev
+      purpose: developer integration and experimentation
+      release_policy: automatic
+    - name: staging
+      purpose: pre-production validation
+      release_policy: gated
+    - name: prod
+      purpose: production workloads
+      release_policy: gated_plus_approval
+
+  services:
+    registry:
+      owner: ml-platform
+      interface: versioned-artifact-metadata
+    workflow_runner:
+      owner: ml-platform
+      interface: scheduled-and-event-jobs
+    model_serving:
+      owner: product-team
+      interface: online-inference-api
+    observability:
+      owner: platform-sre
+      interface: metrics-logs-alerts
+
+  contracts:
+    - environment_contract
+    - feature_contract
+    - model_promotion_policy
+    - deployment_manifest
