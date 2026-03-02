@@ -1,8 +1,27 @@
 # ML Platform Reference
 
+[![Scope: Sanitized reference](https://img.shields.io/badge/scope-sanitized_reference-0f172a)](./docs/architecture.md)
+[![Focus: ML platform](https://img.shields.io/badge/focus-ml_platform_patterns-2563eb)](./docs/operating-model.md)
+[![Artifacts: Docs + examples](https://img.shields.io/badge/artifacts-docs_%2B_examples-f59e0b)](./examples/platform-topology.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-10b981.svg)](./LICENSE)
+
 A sanitized reference repository for ML platform engineering patterns: environment contracts, release gates, operating model artifacts, and platform documentation structure.
 
 This repo is intentionally lightweight and framework-agnostic. It is meant to demonstrate engineering design and operating discipline, not prescribe a single vendor stack.
+
+## Reference architecture at a glance
+
+```mermaid
+flowchart TD
+    A["Developer and experimentation layer"] --> B["Platform control plane"]
+    B --> C["Data and feature layer"]
+    B --> D["Compute runtime layer"]
+    C --> D
+    D --> E["Observability and operations"]
+    B --> F["Release policy and environment contracts"]
+    F --> D
+    E --> B
+```
 
 ## What this includes
 
@@ -31,6 +50,13 @@ ml-platform-reference/
     └── platform-topology.yaml
 ```
 
+## What makes this useful
+
+- `docs/architecture.md` describes the logical platform layers and the interfaces worth versioning.
+- `docs/operating-model.md` captures ownership, standards, and the human operating model around the platform.
+- `docs/release-process.md` connects artifact promotion, checks, and rollback expectations.
+- `examples/environment-contract.json` and `examples/platform-topology.yaml` make the patterns concrete enough to adapt.
+
 ## Design principles
 
 1. Treat platform interfaces as products (versioned contracts, clear ownership).
@@ -43,3 +69,9 @@ ml-platform-reference/
 
 - [ml-release-gates](https://github.com/tonianev/ml-release-gates): example CLI for policy-driven model promotion decisions
 - [feature-pipeline-quality](https://github.com/tonianev/feature-pipeline-quality): dataset contract checks and quality reporting
+
+## Recommended reading path
+
+1. Start with `docs/architecture.md` for the system model.
+2. Read `docs/operating-model.md` for ownership and platform discipline.
+3. Review `docs/release-process.md` plus the example contracts for how delivery controls become enforceable.
