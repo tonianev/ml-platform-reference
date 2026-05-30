@@ -1,5 +1,6 @@
 # ML Platform Reference
 
+[![CI](https://github.com/tonianev/ml-platform-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/tonianev/ml-platform-reference/actions/workflows/ci.yml)
 [![Scope: Sanitized reference](https://img.shields.io/badge/scope-sanitized_reference-0f172a)](./docs/architecture.md)
 [![Focus: ML platform](https://img.shields.io/badge/focus-ml_platform_patterns-2563eb)](./docs/operating-model.md)
 [![Artifacts: Docs + examples](https://img.shields.io/badge/artifacts-docs_%2B_examples-f59e0b)](./examples/platform-topology.yaml)
@@ -44,11 +45,16 @@ ml-platform-reference/
 │   ├── architecture.md
 │   ├── operating-model.md
 │   └── release-process.md
-└── examples/
-    ├── environment-contract.json
-    ├── model-promotion-checklist.md
-    └── platform-topology.yaml
+├── examples/
+│   ├── environment-contract.json
+│   ├── model-promotion-checklist.md
+│   └── platform-topology.yaml
+└── scripts/
+    └── validate_examples.py
 ```
+
+Every JSON and YAML example is validated in CI (and locally via
+`python scripts/validate_examples.py`) so the reference artifacts stay well-formed.
 
 ## What makes this useful
 
